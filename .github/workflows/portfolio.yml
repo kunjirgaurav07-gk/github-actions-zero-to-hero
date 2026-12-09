@@ -20,7 +20,7 @@ jobs:
               uses: actions/configure-pages@v4
               
             - name: Upload static file
-              uses: actions/upload-pages-artifacts@v4
+              uses: actions/upload-pages-artifacts@v3
               with:
                 path: "."
                 
