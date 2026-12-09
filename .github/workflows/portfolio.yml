@@ -13,16 +13,17 @@ jobs:
     deploy:
         runs-on: ubuntu-latest
         steps:
-            - name: checkout code
+            - name: Checkout code
               uses: actions/checkout@v4
               
-            - name: setup github pages
+            - name: Setup github pages
               uses: actions/configure-pages@v4
               
-            - name: upload static file
+            - name: Upload static file
               uses: actions/upload-pages-artifacts@v4
               with:
                 path: "."
                 
-            - name: deploy the Github pages
+            - name: Deploy the Github pages
               uses: actions/deploy-pages@v4
+
