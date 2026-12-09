@@ -1,0 +1,1159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>Gaurav Kunjir | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #090d18;
+    --panel: rgba(255,255,255,.055);
+    --line: rgba(255,255,255,.12);
+    --text: #edf2ff;
+    --muted: #a3aec5;
+    --cyan: #66e3ff;
+    --violet: #a78bfa;
+    --green: #8df0c5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background:
+    radial-gradient(ellipse at 12% 8%,rgba(78,91,190,.22),transparent 34%),
+    radial-gradient(ellipse at 88% 30%,rgba(29,177,190,.13),transparent 30%),
+    var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .16;
+    background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size: 48px 48px;
+    z-index: -1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.wrap {
+    width: min(1120px, calc(100% - 40px));
+    margin: auto;
+}
+
+/* NAVBAR */
+
+.nav-wrap {
+    position: sticky;
+    top: 14px;
+    z-index: 20;
+    padding-top: 14px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(13,19,34,.72);
+    backdrop-filter: blur(18px);
+}
+
+.brand {
+    font-weight: 800;
+    letter-spacing: -.04em;
+    font-size: 1.3rem;
+}
+
+.brand span {
+    color: var(--cyan);
+}
+
+.links {
+    display: flex;
+    gap: 25px;
+    color: var(--muted);
+    font-size: .86rem;
+}
+
+.links a {
+    transition: .25s;
+}
+
+.links a:hover {
+    color: var(--cyan);
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 690px;
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    align-items: center;
+    gap: 55px;
+    padding: 95px 0 75px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(102,227,255,.25);
+    padding: 8px 13px;
+    border-radius: 99px;
+    background: rgba(102,227,255,.06);
+    color: var(--cyan);
+    font-size: .75rem;
+}
+
+.dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 14px var(--green);
+}
+
+h1 {
+    font-size: clamp(3rem,7vw,5.8rem);
+    line-height: 1.02;
+    letter-spacing: -.075em;
+    margin: 25px 0 22px;
+}
+
+.gradient {
+    background: linear-gradient(100deg,#fff 5%,var(--cyan) 48%,var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.lead {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 1.08rem;
+}
+
+.actions {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 19px;
+    border-radius: 13px;
+    font-weight: 800;
+    font-size: .9rem;
+    border: 1px solid var(--line);
+    transition: .25s;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background: linear-gradient(110deg,var(--cyan),#9cb5ff);
+    color: #07111e;
+    border: 0;
+}
+
+.btn.secondary {
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px #66e3ff24;
+}
+
+/* TERMINAL CARD */
+
+.hero-card {
+    position: relative;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.025));
+    backdrop-filter: blur(20px);
+    box-shadow: 0 30px 90px #0005;
+    transform: rotate(2deg);
+    transition: .4s;
+}
+
+.hero-card:hover {
+    transform: rotate(0) translateY(-8px);
+}
+
+.orb {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#68e7ff,#8d72ff);
+    top: -65px;
+    right: -45px;
+    z-index: -1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.terminal {
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    overflow: hidden;
+    background: rgba(5,9,18,.8);
+}
+
+.terminal-top {
+    display: flex;
+    gap: 6px;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--line);
+}
+
+.terminal-top i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff7185;
+}
+
+.terminal-top i:nth-child(2) {
+    background: #ffd36e;
+}
+
+.terminal-top i:nth-child(3) {
+    background: #76e4b4;
+}
+
+.terminal-body {
+    padding: 22px;
+    font: .82rem/2 'DM Mono',monospace;
+    color: #b9c8dc;
+}
+
+.prompt {
+    color: var(--green);
+}
+
+.value {
+    color: var(--cyan);
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.stat {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255,255,255,.04);
+}
+
+.stat strong {
+    display: block;
+    font-size: 1.15rem;
+}
+
+.stat small {
+    color: var(--muted);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 75px 0;
+}
+
+.section-head {
+    margin-bottom: 30px;
+}
+
+.kicker {
+    font: .72rem 'DM Mono',monospace;
+    color: var(--cyan);
+    letter-spacing: .15em;
+}
+
+.section-head h2 {
+    font-size: clamp(2rem,4vw,3rem);
+    letter-spacing: -.06em;
+    margin: 8px 0;
+}
+
+.section-head p {
+    color: var(--muted);
+    max-width: 620px;
+}
+
+.glass {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    box-shadow: 0 18px 55px #0002;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+}
+
+.about-copy {
+    padding: 28px;
+}
+
+.about-copy p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.focus {
+    padding: 25px;
+}
+
+.focus h3 {
+    margin-bottom: 15px;
+}
+
+.focus-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.focus-item b {
+    color: var(--text);
+}
+
+/* SKILLS */
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 13px;
+}
+
+.skill {
+    padding: 20px;
+    transition: .3s;
+}
+
+.skill:hover,
+.project:hover {
+    transform: translateY(-7px);
+    border-color: rgba(102,227,255,.45);
+    box-shadow: 0 20px 55px #0005;
+}
+
+.skill-icon {
+    font-size: 1.5rem;
+}
+
+.skill h3 {
+    font-size: 1rem;
+    margin: 9px 0 4px;
+}
+
+.skill p {
+    font-size: .82rem;
+    color: var(--muted);
+}
+
+/* PROJECTS */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+}
+
+.project {
+    padding: 25px;
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-icon {
+    font-size: 1.6rem;
+}
+
+.tag {
+    font: .68rem 'DM Mono',monospace;
+    color: var(--green);
+    border: 1px solid #8df0c544;
+    padding: 5px 9px;
+    border-radius: 99px;
+}
+
+.project h3 {
+    margin: 18px 0 7px;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.chips {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.chips span {
+    font-size: .72rem;
+    color: #cbd5e8;
+    background: #ffffff0b;
+    border: 1px solid var(--line);
+    padding: 5px 9px;
+    border-radius: 7px;
+}
+
+/* JOURNEY */
+
+.journey {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+}
+
+.journey-card {
+    padding: 22px;
+}
+
+.num {
+    font: .75rem 'DM Mono';
+    color: var(--cyan);
+}
+
+.journey-card h3 {
+    margin: 10px 0 5px;
+    font-size: 1rem;
+}
+
+.journey-card p {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 40px;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: clamp(2rem,5vw,3.5rem);
+    letter-spacing: -.06em;
+    margin: 8px 0;
+}
+
+.contact p {
+    color: var(--muted);
+    max-width: 550px;
+    margin: 0 auto 25px;
+}
+
+.contact .actions {
+    justify-content: center;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px 0 38px;
+    color: var(--muted);
+    font-size: .8rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid var(--line);
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(18px);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .journey {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:560px) {
+    .wrap {
+        width: calc(100% - 28px);
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .links {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: #10182a;
+        flex-direction: column;
+    }
+
+    .links.open {
+        display: flex;
+    }
+
+    .hero {
+        padding: 65px 0 45px;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+
+    .skills,
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .contact {
+        padding: 28px 18px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="nav-wrap wrap">
+<nav class="nav">
+    <a class="brand" href="#home">GK<span>.</span></a>
+
+    <button class="menu" aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+    </button>
+
+    <div class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+</div>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<header class="hero wrap" id="home">
+
+<div>
+    <div class="eyebrow">
+        <span class="dot"></span>
+        Open to learning & opportunities
+    </div>
+
+    <h1>
+        Building with<br>
+        <span class="gradient">data & technology.</span>
+    </h1>
+
+    <p class="lead">
+        Hi, I'm <strong>Gaurav Kunjir</strong> — a Data Science
+        professional exploring the world of DevOps.
+        I enjoy turning ideas into practical solutions,
+        learning how systems work, and building reliable technology.
+    </p>
+
+    <div class="actions">
+        <a class="btn primary" href="#projects">
+            Explore my work ↗
+        </a>
+
+        <a class="btn secondary" href="#contact">
+            Let's connect →
+        </a>
+    </div>
+</div>
+
+<div class="hero-card">
+    <div class="orb"></div>
+
+    <div class="terminal">
+        <div class="terminal-top">
+            <i></i><i></i><i></i>
+        </div>
+
+        <div class="terminal-body">
+            <div><span class="prompt">gaurav@portfolio</span>:~$ whoami</div>
+            <div class="value">data-science / devops-learner</div>
+
+            <br>
+
+            <div><span class="prompt">gaurav@portfolio</span>:~$ interests</div>
+            <div class="value">automation · cloud · analytics</div>
+
+            <br>
+
+            <div><span class="prompt">gaurav@portfolio</span>:~$ status</div>
+            <div class="value">always_learning=true</div>
+            <div class="value">building_in_public=true</div>
+
+            <br>
+
+            <div><span class="prompt">gaurav@portfolio</span>:~$ <span class="value">_</span></div>
+        </div>
+    </div>
+
+    <div class="stat-row">
+        <div class="stat">
+            <strong>Data</strong>
+            <small>Analytical mindset</small>
+        </div>
+
+        <div class="stat">
+            <strong>DevOps</strong>
+            <small>Growing skillset</small>
+        </div>
+    </div>
+</div>
+
+</header>
+
+<!-- ABOUT SECTION -->
+
+<section class="wrap reveal" id="about">
+
+<div class="section-head">
+    <div class="kicker">01 / About me</div>
+
+    <h2>
+        Curious by nature.<br>
+        <span class="gradient">Builder by practice.</span>
+    </h2>
+</div>
+
+<div class="about-grid">
+
+<article class="glass about-copy">
+
+    <p>
+        My background is in <strong>Data Science</strong>,
+        where I developed an interest in understanding data,
+        finding patterns, and solving problems.
+        More recently, I've been expanding into
+        <strong>DevOps and cloud technologies</strong>.
+    </p>
+
+    <p>
+        I'm currently strengthening my foundations in Linux,
+        shell scripting, Git, AWS, Docker, networking,
+        and CI/CD. I learn best by experimenting,
+        troubleshooting, and building small projects step by step.
+    </p>
+
+    <p>
+        My goal is to bring analytical thinking and automation
+        together to help build useful, dependable software systems.
+    </p>
+
+</article>
+
+<aside class="glass focus">
+
+    <h3>What I'm focused on</h3>
+
+    <div class="focus-item">
+        <span>✦</span>
+        <div>
+            <b>Cloud & infrastructure</b><br>
+            <small>AWS fundamentals and Linux</small>
+        </div>
+    </div>
+
+    <div class="focus-item">
+        <span>⌘</span>
+        <div>
+            <b>Automation</b><br>
+            <small>Bash scripting and CI/CD</small>
+        </div>
+    </div>
+
+    <div class="focus-item">
+        <span>◈</span>
+        <div>
+            <b>Containers</b><br>
+            <small>Docker and deployment basics</small>
+        </div>
+    </div>
+
+    <div class="focus-item">
+        <span>▦</span>
+        <div>
+            <b>Analytics</b><br>
+            <small>Data science and ML concepts</small>
+        </div>
+    </div>
+
+</aside>
+</div>
+</section>
+
+<!-- SKILLS SECTION -->
+
+<section class="wrap reveal" id="skills">
+
+<div class="section-head">
+    <div class="kicker">02 / Toolbox</div>
+
+    <h2>
+        Technologies I'm
+        <span class="gradient">working with.</span>
+    </h2>
+
+    <p>
+        A practical, growing toolkit across data,
+        development, infrastructure, and automation.
+    </p>
+</div>
+
+<div class="skills">
+
+<article class="glass skill">
+    <div class="skill-icon">🐧</div>
+    <h3>Linux</h3>
+    <p>Commands, permissions, processes, services and shell basics.</p>
+</article>
+
+<article class="glass skill">
+    <div class="skill-icon">⌘</div>
+    <h3>Shell scripting</h3>
+    <p>Bash variables, loops, conditions, functions and automation.</p>
+</article>
+
+<article class="glass skill">
+    <div class="skill-icon">⑂</div>
+    <h3>Git & GitHub</h3>
+    <p>Version control, repositories, branches and collaboration.</p>
+</article>
+
+<article class="glass skill">
+    <div class="skill-icon">☁</div>
+    <h3>AWS</h3>
+    <p>Cloud fundamentals and EC2 instance basics.</p>
+</article>
+
+<article class="glass skill">
+    <div class="skill-icon">▣</div>
+    <h3>Docker</h3>
+    <p>Containers, images and running services such as NGINX.</p>
+</article>
+
+<article class="glass skill">
+    <div class="skill-icon">⚙</div>
+    <h3>CI/CD</h3>
+    <p>GitHub Actions workflows and deployment fundamentals.</p>
+</article>
+
+<article class="glass skill">
+    <div class="skill-icon">◉</div>
+    <h3>Networking</h3>
+    <p>IP addresses, ports, protocols and network models.</p>
+</article>
+
+<article class="glass skill">
+    <div class="skill-icon">▤</div>
+    <h3>Data science</h3>
+    <p>Python, statistics, data analysis and machine learning concepts.</p>
+</article>
+
+</div>
+</section>
+
+<!-- PROJECTS SECTION -->
+
+<section class="wrap reveal" id="projects">
+
+<div class="section-head">
+    <div class="kicker">03 / Selected work</div>
+
+    <h2>
+        Learning through
+        <span class="gradient">building.</span>
+    </h2>
+
+    <p>
+        A few areas of work and practice.
+        Add links to your completed repositories and demos.
+    </p>
+</div>
+
+<div class="projects">
+
+<article class="glass project">
+    <div class="project-top">
+        <span class="project-icon">📊</span>
+        <span class="tag">DATA SCIENCE</span>
+    </div>
+
+    <h3>Health & Sleep Statistics Analysis</h3>
+
+    <p>
+        Exploring sleep quality through data analysis,
+        correlations, visualizations, and regression-based insights.
+    </p>
+
+    <div class="chips">
+        <span>Python</span>
+        <span>Pandas</span>
+        <span>Statistics</span>
+        <span>Visualization</span>
+    </div>
+</article>
+
+<article class="glass project">
+    <div class="project-top">
+        <span class="project-icon">🚀</span>
+        <span class="tag">DEVOPS</span>
+    </div>
+
+    <h3>GitHub Actions Practice</h3>
+
+    <p>
+        Creating workflow files to understand automated jobs,
+        build steps, and deployment pipelines.
+    </p>
+
+    <div class="chips">
+        <span>Git</span>
+        <span>GitHub Actions</span>
+        <span>YAML</span>
+        <span>CI/CD</span>
+    </div>
+</article>
+
+<article class="glass project">
+    <div class="project-top">
+        <span class="project-icon">🐳</span>
+        <span class="tag">CONTAINERS</span>
+    </div>
+
+    <h3>Docker & NGINX Web Server</h3>
+
+    <p>
+        Practicing container basics by running NGINX
+        and experimenting with a simple custom webpage.
+    </p>
+
+    <div class="chips">
+        <span>Docker</span>
+        <span>NGINX</span>
+        <span>HTML</span>
+        <span>Linux</span>
+    </div>
+</article>
+
+<article class="glass project">
+    <div class="project-top">
+        <span class="project-icon">⌨️</span>
+        <span class="tag">AUTOMATION</span>
+    </div>
+
+    <h3>Linux Shell Script Toolkit</h3>
+
+    <p>
+        Writing scripts for system checks, package installation,
+        loops, and service monitoring.
+    </p>
+
+    <div class="chips">
+        <span>Bash</span>
+        <span>Linux</span>
+        <span>Automation</span>
+    </div>
+</article>
+
+</div>
+</section>
+
+<!-- JOURNEY SECTION -->
+
+<section class="wrap reveal" id="journey">
+
+<div class="section-head">
+    <div class="kicker">04 / My approach</div>
+
+    <h2>
+        Progress is built
+        <span class="gradient">one step at a time.</span>
+    </h2>
+</div>
+
+<div class="journey">
+
+<article class="glass journey-card">
+    <div class="num">STEP 01</div>
+    <h3>Understand the fundamentals</h3>
+    <p>
+        Build strong foundations in programming,
+        data, Linux, networking, and cloud concepts.
+    </p>
+</article>
+
+<article class="glass journey-card">
+    <div class="num">STEP 02</div>
+    <h3>Practice by doing</h3>
+    <p>
+        Turn concepts into scripts, repositories,
+        container experiments, and small projects.
+    </p>
+</article>
+
+<article class="glass journey-card">
+    <div class="num">STEP 03</div>
+    <h3>Improve and share</h3>
+    <p>
+        Document what works, learn from errors,
+        refine projects, and keep growing.
+    </p>
+</article>
+
+</div>
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="wrap reveal" id="contact">
+
+<div class="glass contact">
+
+    <div class="kicker">05 / Contact</div>
+
+    <h2>
+        Have an idea?
+        <span class="gradient">Let's connect.</span>
+    </h2>
+
+    <p>
+        I'm interested in learning, collaborating,
+        and connecting with people working across
+        data, cloud, and DevOps.
+    </p>
+
+    <div class="actions">
+
+        <a class="btn primary"
+           href="https://github.com/kunjirgaurav07-gk"
+           target="_blank" rel="noopener noreferrer">
+           GitHub ↗
+        </a>
+
+        <a class="btn secondary"
+           href="mailto:your.email@example.com">
+           Email me ↗
+        </a>
+
+        <a class="btn secondary"
+           href="https://www.linkedin.com/"
+           target="_blank" rel="noopener noreferrer">
+           LinkedIn ↗
+        </a>
+
+    </div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="wrap">
+    <span>
+        © <span id="year"></span> Gaurav Kunjir.
+        Crafted with curiosity.
+    </span>
+
+    <span>Designed with a little glass & a lot of code ✦</span>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Mobile navigation
+
+const menu = document.querySelector('.menu');
+const links = document.querySelector('.links');
+
+menu.addEventListener('click', () => {
+
+    const open = links.classList.toggle('open');
+
+    menu.setAttribute('aria-expanded', open);
+
+});
+
+links.querySelectorAll('a').forEach(link => {
+
+    link.addEventListener('click', () => {
+
+        links.classList.remove('open');
+
+        menu.setAttribute('aria-expanded', 'false');
+
+    });
+
+});
+
+// Dynamic year
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+// Scroll reveal animation
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add('visible');
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+
+    observer.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>
